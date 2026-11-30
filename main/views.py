@@ -1,6 +1,17 @@
 from django.shortcuts import render
+from .models import Testimony
 
 # Create your views here.
+
+def home(request):
+    testimonials = Testimony.objects.all()
+
+    context ={
+        "testimonials": testimonials
+    }
+  
+
+
 
 def home(request):
     return render(request, 'index.html')
